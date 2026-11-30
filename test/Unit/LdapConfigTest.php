@@ -55,7 +55,6 @@ class LdapConfigTest extends TestCase
         $ldap = $reflection->newInstanceWithoutConstructor();
 
         $method = $reflection->getMethod('errorName');
-        $method->setAccessible(true);
 
         // Test common error codes
         $this->assertEquals('LDAP_SUCCESS', $method->invoke($ldap, 0));
@@ -74,7 +73,6 @@ class LdapConfigTest extends TestCase
         $ldap = $reflection->newInstanceWithoutConstructor();
 
         $method = $reflection->getMethod('errorName');
-        $method->setAccessible(true);
 
         // Unknown error code returns formatted string
         $result = $method->invoke($ldap, 9999);
@@ -90,7 +88,6 @@ class LdapConfigTest extends TestCase
         $ldap = $reflection->newInstanceWithoutConstructor();
 
         $method = $reflection->getMethod('utf8');
-        $method->setAccessible(true);
 
         // Indexed array should throw exception
         $this->expectException(Horde_Ldap_Exception::class);
@@ -108,7 +105,6 @@ class LdapConfigTest extends TestCase
         $ldap = $reflection->newInstanceWithoutConstructor();
 
         $method = $reflection->getMethod('utf8');
-        $method->setAccessible(true);
 
         // Indexed array should throw exception
         $this->expectException(Horde_Ldap_Exception::class);
@@ -127,12 +123,10 @@ class LdapConfigTest extends TestCase
 
         // Set _link to false (not connected)
         $linkProp = $reflection->getProperty('_link');
-        $linkProp->setAccessible(true);
         $linkProp->setValue($ldap, false);
 
         // Set auto_reconnect to false to avoid infinite loop
         $configProp = $reflection->getProperty('_config');
-        $configProp->setAccessible(true);
         $configProp->setValue($ldap, ['auto_reconnect' => false]);
 
         $this->assertFalse($ldap->getLink());
@@ -147,7 +141,6 @@ class LdapConfigTest extends TestCase
         $ldap = $reflection->newInstanceWithoutConstructor();
 
         $method = $reflection->getMethod('errorName');
-        $method->setAccessible(true);
 
         $knownErrors = [
             0 => 'LDAP_SUCCESS',
@@ -232,12 +225,10 @@ class LdapConfigTest extends TestCase
 
         // Set _link to false (not connected)
         $linkProp = $reflection->getProperty('_link');
-        $linkProp->setAccessible(true);
         $linkProp->setValue($ldap, false);
 
         // Set complete config with all required keys to avoid warnings
         $configProp = $reflection->getProperty('_config');
-        $configProp->setAccessible(true);
         $configProp->setValue($ldap, [
             'hostspec' => [],  // Empty to trigger "No servers configured"
             'port' => 389,
@@ -264,7 +255,6 @@ class LdapConfigTest extends TestCase
 
         // Set _link to false
         $linkProp = $reflection->getProperty('_link');
-        $linkProp->setAccessible(true);
         $linkProp->setValue($ldap, false);
 
         $this->expectException(Horde_Ldap_Exception::class);

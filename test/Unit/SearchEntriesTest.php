@@ -43,15 +43,12 @@ class SearchEntriesTest extends TestCase
 
         // Set properties to simulate failed search
         $searchProp = $reflection->getProperty('_search');
-        $searchProp->setAccessible(true);
         $searchProp->setValue($search, null);
 
         $linkProp = $reflection->getProperty('_link');
-        $linkProp->setAccessible(true);
         $linkProp->setValue($search, null);
 
         $entryProp = $reflection->getProperty('_entry');
-        $entryProp->setAccessible(true);
         $entryProp->setValue($search, null);
 
         // entries() calls shiftEntry() in loop, should handle gracefully
@@ -70,15 +67,12 @@ class SearchEntriesTest extends TestCase
         $search = $reflection->newInstanceWithoutConstructor();
 
         $searchProp = $reflection->getProperty('_search');
-        $searchProp->setAccessible(true);
         $searchProp->setValue($search, null);
 
         $linkProp = $reflection->getProperty('_link');
-        $linkProp->setAccessible(true);
         $linkProp->setValue($search, null);
 
         $entryProp = $reflection->getProperty('_entry');
-        $entryProp->setAccessible(true);
         $entryProp->setValue($search, null);
 
         $array = $search->asArray();
@@ -96,15 +90,12 @@ class SearchEntriesTest extends TestCase
         $search = $reflection->newInstanceWithoutConstructor();
 
         $searchProp = $reflection->getProperty('_search');
-        $searchProp->setAccessible(true);
         $searchProp->setValue($search, null);
 
         $linkProp = $reflection->getProperty('_link');
-        $linkProp->setAccessible(true);
         $linkProp->setValue($search, null);
 
         $entryProp = $reflection->getProperty('_entry');
-        $entryProp->setAccessible(true);
         $entryProp->setValue($search, null);
 
         $sorted = $search->sortedAsArray(['cn'], SORT_ASC);
@@ -122,11 +113,9 @@ class SearchEntriesTest extends TestCase
         $search = $reflection->newInstanceWithoutConstructor();
 
         $searchProp = $reflection->getProperty('_search');
-        $searchProp->setAccessible(true);
         $searchProp->setValue($search, null);
 
         $linkProp = $reflection->getProperty('_link');
-        $linkProp->setAccessible(true);
         $linkProp->setValue($search, null);
 
         $this->expectException(Horde_Ldap_Exception::class);
@@ -145,20 +134,16 @@ class SearchEntriesTest extends TestCase
         $search = $reflection->newInstanceWithoutConstructor();
 
         $searchProp = $reflection->getProperty('_search');
-        $searchProp->setAccessible(true);
         $searchProp->setValue($search, null);
 
         $linkProp = $reflection->getProperty('_link');
-        $linkProp->setAccessible(true);
         $linkProp->setValue($search, null);
 
         $entryProp = $reflection->getProperty('_entry');
-        $entryProp->setAccessible(true);
         $entryProp->setValue($search, null);
 
         // Set _entry_cache to false to trigger entries() call
         $cacheProp = $reflection->getProperty('_entry_cache');
-        $cacheProp->setAccessible(true);
         $cacheProp->setValue($search, false);
 
         $popped = $search->popEntry();
@@ -176,12 +161,10 @@ class SearchEntriesTest extends TestCase
 
         // Set searched attributes
         $attrsProp = $reflection->getProperty('_searchedAttrs');
-        $attrsProp->setAccessible(true);
         $attrsProp->setValue($search, ['cn', 'mail', 'sn']);
 
         // searchedAttributes() is protected, need to make it accessible
         $method = $reflection->getMethod('searchedAttributes');
-        $method->setAccessible(true);
 
         $attrs = $method->invoke($search);
 
@@ -201,11 +184,9 @@ class SearchEntriesTest extends TestCase
         $search = $reflection->newInstanceWithoutConstructor();
 
         $attrsProp = $reflection->getProperty('_searchedAttrs');
-        $attrsProp->setAccessible(true);
         $attrsProp->setValue($search, []);
 
         $method = $reflection->getMethod('searchedAttributes');
-        $method->setAccessible(true);
 
         $attrs = $method->invoke($search);
 
@@ -222,7 +203,6 @@ class SearchEntriesTest extends TestCase
         $search = $reflection->newInstanceWithoutConstructor();
 
         $errorProp = $reflection->getProperty('_errorCode');
-        $errorProp->setAccessible(true);
         $errorProp->setValue($search, 32); // LDAP_NO_SUCH_OBJECT
 
         $this->assertEquals(32, $search->getErrorCode());
@@ -237,7 +217,6 @@ class SearchEntriesTest extends TestCase
         $search = $reflection->newInstanceWithoutConstructor();
 
         $errorProp = $reflection->getProperty('_errorCode');
-        $errorProp->setAccessible(true);
 
         // Error code 4 = LDAP_SIZELIMIT_EXCEEDED
         $errorProp->setValue($search, 4);
@@ -262,7 +241,6 @@ class SearchEntriesTest extends TestCase
         $search->setSearch('test_resource');
 
         $searchProp = $reflection->getProperty('_search');
-        $searchProp->setAccessible(true);
 
         $this->assertEquals('test_resource', $searchProp->getValue($search));
     }
@@ -278,7 +256,6 @@ class SearchEntriesTest extends TestCase
         $search->setLink('test_link');
 
         $linkProp = $reflection->getProperty('_link');
-        $linkProp->setAccessible(true);
 
         $this->assertEquals('test_link', $linkProp->getValue($search));
     }
@@ -292,7 +269,6 @@ class SearchEntriesTest extends TestCase
         $search = $reflection->newInstanceWithoutConstructor();
 
         $searchProp = $reflection->getProperty('_search');
-        $searchProp->setAccessible(true);
         $searchProp->setValue($search, null);
 
         $count = $search->count();
@@ -309,7 +285,6 @@ class SearchEntriesTest extends TestCase
         $search = $reflection->newInstanceWithoutConstructor();
 
         $searchProp = $reflection->getProperty('_search');
-        $searchProp->setAccessible(true);
         $searchProp->setValue($search, false);
 
         $count = $search->count();

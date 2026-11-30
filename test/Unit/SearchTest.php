@@ -42,7 +42,6 @@ class SearchTest extends TestCase
         // Set the _search property to null using reflection
         // This simulates the scenario where ldap_search() returns false
         $searchProperty = $reflection->getProperty('_search');
-        $searchProperty->setAccessible(true);
         $searchProperty->setValue($search, null);
 
         // Explicitly unset to trigger destructor
@@ -65,7 +64,6 @@ class SearchTest extends TestCase
 
         // Set the _search property to false
         $searchProperty = $reflection->getProperty('_search');
-        $searchProperty->setAccessible(true);
         $searchProperty->setValue($search, false);
 
         // Explicitly unset to trigger destructor
@@ -84,7 +82,6 @@ class SearchTest extends TestCase
 
         // Set required properties
         $searchProperty = $reflection->getProperty('_search');
-        $searchProperty->setAccessible(true);
         $searchProperty->setValue($search, null);
 
         // count() should return 0 for null search result (already handled in code)

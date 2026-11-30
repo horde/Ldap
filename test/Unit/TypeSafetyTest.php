@@ -45,7 +45,6 @@ class TypeSafetyTest extends TestCase
         $search = $reflection->newInstanceWithoutConstructor();
 
         $searchProperty = $reflection->getProperty('_search');
-        $searchProperty->setAccessible(true);
         $searchProperty->setValue($search, null);
 
         // Should return 0, not throw TypeError
@@ -63,7 +62,6 @@ class TypeSafetyTest extends TestCase
         $search = $reflection->newInstanceWithoutConstructor();
 
         $searchProperty = $reflection->getProperty('_search');
-        $searchProperty->setAccessible(true);
         $searchProperty->setValue($search, false);
 
         // Should return 0, not throw TypeError
@@ -83,17 +81,14 @@ class TypeSafetyTest extends TestCase
 
         // Set _search to null
         $searchProperty = $reflection->getProperty('_search');
-        $searchProperty->setAccessible(true);
         $searchProperty->setValue($search, null);
 
         // Set _link to null as well
         $linkProperty = $reflection->getProperty('_link');
-        $linkProperty->setAccessible(true);
         $linkProperty->setValue($search, null);
 
         // Set _entry to null (initial state)
         $entryProperty = $reflection->getProperty('_entry');
-        $entryProperty->setAccessible(true);
         $entryProperty->setValue($search, null);
 
         // Should return false without throwing TypeError
@@ -109,15 +104,12 @@ class TypeSafetyTest extends TestCase
         $search = $reflection->newInstanceWithoutConstructor();
 
         $searchProperty = $reflection->getProperty('_search');
-        $searchProperty->setAccessible(true);
         $searchProperty->setValue($search, false);
 
         $linkProperty = $reflection->getProperty('_link');
-        $linkProperty->setAccessible(true);
         $linkProperty->setValue($search, null);
 
         $entryProperty = $reflection->getProperty('_entry');
-        $entryProperty->setAccessible(true);
         $entryProperty->setValue($search, null);
 
         // Should return false without throwing TypeError
@@ -135,15 +127,12 @@ class TypeSafetyTest extends TestCase
         $search = $reflection->newInstanceWithoutConstructor();
 
         $searchProperty = $reflection->getProperty('_search');
-        $searchProperty->setAccessible(true);
         $searchProperty->setValue($search, null);
 
         $linkProperty = $reflection->getProperty('_link');
-        $linkProperty->setAccessible(true);
         $linkProperty->setValue($search, null);
 
         $entryProperty = $reflection->getProperty('_entry');
-        $entryProperty->setAccessible(true);
         $entryProperty->setValue($search, null);
 
         // Should return empty array without throwing TypeError
@@ -159,15 +148,12 @@ class TypeSafetyTest extends TestCase
         $search = $reflection->newInstanceWithoutConstructor();
 
         $searchProperty = $reflection->getProperty('_search');
-        $searchProperty->setAccessible(true);
         $searchProperty->setValue($search, null);
 
         $linkProperty = $reflection->getProperty('_link');
-        $linkProperty->setAccessible(true);
         $linkProperty->setValue($search, null);
 
         $entryProperty = $reflection->getProperty('_entry');
-        $entryProperty->setAccessible(true);
         $entryProperty->setValue($search, null);
 
         // Should return false without throwing TypeError
@@ -183,20 +169,16 @@ class TypeSafetyTest extends TestCase
         $search = $reflection->newInstanceWithoutConstructor();
 
         $searchProperty = $reflection->getProperty('_search');
-        $searchProperty->setAccessible(true);
         $searchProperty->setValue($search, null);
 
         $linkProperty = $reflection->getProperty('_link');
-        $linkProperty->setAccessible(true);
         $linkProperty->setValue($search, null);
 
         $entryProperty = $reflection->getProperty('_entry');
-        $entryProperty->setAccessible(true);
         $entryProperty->setValue($search, null);
 
         // Initialize iterator cache
         $cacheProperty = $reflection->getProperty('_iteratorCache');
-        $cacheProperty->setAccessible(true);
         $cacheProperty->setValue($search, []);
 
         // Should handle gracefully without throwing TypeError
@@ -226,16 +208,13 @@ class TypeSafetyTest extends TestCase
 
         // Set _link and _entry to null
         $linkProperty = $reflection->getProperty('_link');
-        $linkProperty->setAccessible(true);
         $linkProperty->setValue($entry, null);
 
         $entryProperty = $reflection->getProperty('_entry');
-        $entryProperty->setAccessible(true);
         $entryProperty->setValue($entry, null);
 
         // Set _new to false (connected entry)
         $newProperty = $reflection->getProperty('_new');
-        $newProperty->setAccessible(true);
         $newProperty->setValue($entry, false);
 
         // Should return empty array without throwing TypeError
@@ -251,15 +230,12 @@ class TypeSafetyTest extends TestCase
         $entry = $reflection->newInstanceWithoutConstructor();
 
         $linkProperty = $reflection->getProperty('_link');
-        $linkProperty->setAccessible(true);
         $linkProperty->setValue($entry, false);
 
         $entryProperty = $reflection->getProperty('_entry');
-        $entryProperty->setAccessible(true);
         $entryProperty->setValue($entry, false);
 
         $newProperty = $reflection->getProperty('_new');
-        $newProperty->setAccessible(true);
         $newProperty->setValue($entry, false);
 
         // Should return empty array without throwing TypeError
@@ -279,7 +255,6 @@ class TypeSafetyTest extends TestCase
 
         // Set _dn to false (simulating failed ldap_get_dn())
         $dnProperty = $reflection->getProperty('_dn');
-        $dnProperty->setAccessible(true);
         $dnProperty->setValue($entry, false);
 
         // dn() should handle this - currently returns false
@@ -300,7 +275,6 @@ class TypeSafetyTest extends TestCase
         $entry = $reflection->newInstanceWithoutConstructor();
 
         $dnProperty = $reflection->getProperty('_dn');
-        $dnProperty->setAccessible(true);
         $dnProperty->setValue($entry, false);
 
         // currentDN() should handle this
@@ -321,7 +295,6 @@ class TypeSafetyTest extends TestCase
         $search = $reflection->newInstanceWithoutConstructor();
 
         $searchProperty = $reflection->getProperty('_search');
-        $searchProperty->setAccessible(true);
         $searchProperty->setValue($search, 0);
 
         // count() uses !$this->_search which catches 0
@@ -339,7 +312,6 @@ class TypeSafetyTest extends TestCase
         $search = $reflection->newInstanceWithoutConstructor();
 
         $searchProperty = $reflection->getProperty('_search');
-        $searchProperty->setAccessible(true);
         $searchProperty->setValue($search, '');
 
         // count() uses !$this->_search which catches empty string

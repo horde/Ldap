@@ -48,7 +48,6 @@ class EmptyDnValidationTest extends TestCase
         $entry = $entryReflection->newInstanceWithoutConstructor();
 
         $dnProp = $entryReflection->getProperty('_dn');
-        $dnProp->setAccessible(true);
         $dnProp->setValue($entry, '');
 
         $this->expectException(Horde_Ldap_Exception::class);
@@ -67,7 +66,6 @@ class EmptyDnValidationTest extends TestCase
 
         // Set _link to false (not connected, avoids destructor issues)
         $linkProp = $reflection->getProperty('_link');
-        $linkProp->setAccessible(true);
         $linkProp->setValue($ldap, false);
 
         $this->expectException(Horde_Ldap_Exception::class);
@@ -86,7 +84,6 @@ class EmptyDnValidationTest extends TestCase
 
         // Set _link to false
         $linkProp = $reflection->getProperty('_link');
-        $linkProp->setAccessible(true);
         $linkProp->setValue($ldap, false);
 
         // Create entry with empty DN
@@ -94,7 +91,6 @@ class EmptyDnValidationTest extends TestCase
         $entry = $entryReflection->newInstanceWithoutConstructor();
 
         $dnProp = $entryReflection->getProperty('_dn');
-        $dnProp->setAccessible(true);
         $dnProp->setValue($entry, '');
 
         $this->expectException(Horde_Ldap_Exception::class);
@@ -113,7 +109,6 @@ class EmptyDnValidationTest extends TestCase
 
         // Set _link to false
         $linkProp = $reflection->getProperty('_link');
-        $linkProp->setAccessible(true);
         $linkProp->setValue($ldap, false);
 
         $this->expectException(Horde_Ldap_Exception::class);
@@ -132,22 +127,18 @@ class EmptyDnValidationTest extends TestCase
 
         // Set current DN
         $dnProp = $reflection->getProperty('_dn');
-        $dnProp->setAccessible(true);
         $dnProp->setValue($entry, 'cn=test,dc=example,dc=com');
 
         // Set new DN to empty
         $newdnProp = $reflection->getProperty('_newdn');
-        $newdnProp->setAccessible(true);
         $newdnProp->setValue($entry, '');
 
         // Set not new (to trigger rename path)
         $newProp = $reflection->getProperty('_new');
-        $newProp->setAccessible(true);
         $newProp->setValue($entry, false);
 
         // Set not delete
         $deleteProp = $reflection->getProperty('_delete');
-        $deleteProp->setAccessible(true);
         $deleteProp->setValue($entry, false);
 
         // Mock LDAP connection
@@ -155,11 +146,9 @@ class EmptyDnValidationTest extends TestCase
         $ldap = $ldapReflection->newInstanceWithoutConstructor();
 
         $linkProp = $ldapReflection->getProperty('_link');
-        $linkProp->setAccessible(true);
         $linkProp->setValue($ldap, false); // Not connected to avoid destructor issues
 
         $ldapProp = $reflection->getProperty('_ldap');
-        $ldapProp->setAccessible(true);
         $ldapProp->setValue($entry, $ldap);
 
         $this->expectException(Horde_Ldap_Exception::class);
@@ -180,22 +169,18 @@ class EmptyDnValidationTest extends TestCase
 
         // Set current DN
         $dnProp = $reflection->getProperty('_dn');
-        $dnProp->setAccessible(true);
         $dnProp->setValue($entry, $dn);
 
         // Set new DN to same as current
         $newdnProp = $reflection->getProperty('_newdn');
-        $newdnProp->setAccessible(true);
         $newdnProp->setValue($entry, $dn);
 
         // Set not new
         $newProp = $reflection->getProperty('_new');
-        $newProp->setAccessible(true);
         $newProp->setValue($entry, false);
 
         // Set not delete
         $deleteProp = $reflection->getProperty('_delete');
-        $deleteProp->setAccessible(true);
         $deleteProp->setValue($entry, false);
 
         // Mock LDAP connection
@@ -203,11 +188,9 @@ class EmptyDnValidationTest extends TestCase
         $ldap = $ldapReflection->newInstanceWithoutConstructor();
 
         $linkProp = $ldapReflection->getProperty('_link');
-        $linkProp->setAccessible(true);
         $linkProp->setValue($ldap, false);
 
         $ldapProp = $reflection->getProperty('_ldap');
-        $ldapProp->setAccessible(true);
         $ldapProp->setValue($entry, $ldap);
 
         $this->expectException(Horde_Ldap_Exception::class);
@@ -225,7 +208,6 @@ class EmptyDnValidationTest extends TestCase
         $ldap = $reflection->newInstanceWithoutConstructor();
 
         $linkProp = $reflection->getProperty('_link');
-        $linkProp->setAccessible(true);
         $linkProp->setValue($ldap, false);
 
         try {

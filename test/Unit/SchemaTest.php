@@ -43,20 +43,17 @@ class SchemaTest extends TestCase
         // Set _objectClasses
         if (!empty($objectClasses)) {
             $ocProperty = $reflection->getProperty('_objectClasses');
-            $ocProperty->setAccessible(true);
             $ocProperty->setValue($schema, $objectClasses);
         }
 
         // Set _attributeTypes
         if (!empty($attributes)) {
             $atProperty = $reflection->getProperty('_attributeTypes');
-            $atProperty->setAccessible(true);
             $atProperty->setValue($schema, $attributes);
         }
 
         // Mark as initialized
         $initProperty = $reflection->getProperty('_initialized');
-        $initProperty->setAccessible(true);
         $initProperty->setValue($schema, true);
 
         return $schema;

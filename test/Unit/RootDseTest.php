@@ -47,7 +47,6 @@ class RootDseTest extends TestCase
 
         // Set the _entry property
         $entryProperty = $reflection->getProperty('_entry');
-        $entryProperty->setAccessible(true);
         $entryProperty->setValue($rootDse, $entry);
 
         return $rootDse;
