@@ -187,12 +187,12 @@ class Horde_Ldap
     /**
      * Bind or rebind to the LDAP server.
      *
-     * This function binds with the given DN and password to the
-     * server. In case no connection has been made yet, it will be
-     * started and STARTTLS issued if appropiate.
+     * Binds (authenticates) with the given DN and password to the
+     * server. Implicitly starts a connection if necessary
+     * and issues STARTTLS if appropiate.
      *
-     * The internal bind configuration is not being updated, so if you
-     * call bind() without parameters, you can rebind with the
+     * The internal bind configuration is not being updated.
+     * Call bind() without parameters to rebind with the
      * credentials provided at first connecting to the server.
      *
      * @param string $dn       DN for binding.
@@ -210,11 +210,10 @@ class Horde_Ldap
             $password = $this->_config['bindpw'];
         }
 
-        /* Connect first, if we haven't so far.  This will also bind
+        /* Connect first if not connected. This will also bind
          * us to the server. */
         if (!$this->_link) {
-            /* Store old credentials so we can revert them later, then
-             * overwrite config with new bind credentials. */
+            /* Store old credentials then set active new bind credentials. */
             $olddn = $this->_config['binddn'];
             $oldpw = $this->_config['bindpw'];
 
@@ -260,10 +259,10 @@ class Horde_Ldap
     {
         /* Connecting is briefly described in RFC1777. Basicly it works like
          * this:
-         *  1. set up TCP connection
-         *  2. secure that connection if neccessary
+         *  1. Set up TCP connection
+         *  2. Secure that connection if neccessary
          *  3a. setVersion to tell server which version we want to speak
-         *  3b. perform bind
+         *  3b. Perform bind
          *  3c. setVersion to tell server which version we want to speak
          *      together with a test for supported versions
          *  4. set additional protocol options */
@@ -343,15 +342,20 @@ class Horde_Ldap
 
             /* Try to set the configured LDAP version on the connection if LDAP
              * server needs that before binding (eg OpenLDAP).
+             *
              * This could be necessary since RFC 1777 states that the protocol
              * version has to be set at the bind request.
              * We use force here which means that the test in the rootDSE is
-             * skipped; this is neccessary, because some strict LDAP servers
+             * skipped. This is neccessary because some strict LDAP servers
              * only allow to read the LDAP rootDSE (which tells us the
              * supported protocol versions) with authenticated clients.
+             *
              * This may fail in which case we try again after binding.
              * In this case, most probably the bind() or setVersion() call
-             * below will also fail, providing error messages. */
+             * below will also fail, providing error messages.
+             * Note that setting any LDAP version other than LDAPv3 is probably not doing what it says on the tin.
+             * PHP's ext-ldap doesn't speak proper LDAPv2 even if configured to v2.
+             **/
             $version_set = false;
             $this->setVersion(0, true);
 
@@ -428,13 +432,13 @@ class Horde_Ldap
      * Reconnects to the LDAP server.
      *
      * In case the connection to the LDAP service has dropped out for some
-     * reason, this function will reconnect, and re-bind if a bind has been
-     * attempted in the past.  It is probably most useful when the server list
+     * reason, this function will reconnect and rebind if a bind has been
+     * attempted in the past. It is probably most useful when the server list
      * provided to the new() or _connect() function is an array rather than a
      * single host name, because in that case it will be able to connect to a
      * failover or secondary server in case the primary server goes down.
      *
-     * This method just tries to re-establish the current connection.  It will
+     * This method just tries to re-establish the current connection. It will
      * sleep for the current backoff period (seconds) before attempting the
      * connect, and if the connection fails it will double the backoff period,
      * but not try again.  If you want to ensure a reconnection during a
@@ -803,11 +807,17 @@ class Horde_Ldap
      * - attributes: Array of attribute names, which the entry should contain.
      *               It is good practice to limit this to just the ones you
      *               need.
+     * - controls: Array of LDAP controls we send with the search request.
+     *             See {@link Horde_Ldap_Search::getControls()} for response
+     *             controls. Pass the control OID
+     *             1.2.840.113556.1.4.319 with value keys 'size' and 'cookie'
+     *             (start with an empty cookie). For RFC 2696 incremental paging,
+     *             repeat the search with the returned cookie until it is empty.
      *
      * You cannot override server side limitations to sizelimit and timelimit:
      * You can always only lower a given limit.
      *
-     * @todo implement search controls (sorting etc)
+     * @todo Implement higher level search controls (sorting etc).
      *
      * @param string|Horde_Ldap_Entry  $base   LDAP searchbase.
      * @param string|Horde_Ldap_Filter $filter LDAP search filter.
@@ -843,6 +853,7 @@ class Horde_Ldap
         $timelimit  = $params['timelimit'] ?? 0;
         $attrsonly  = $params['attrsonly'] ?? 0;
         $attributes = $params['attributes'] ?? [];
+        $controls   = $params['controls'] ?? null;
 
         /* Ensure $attributes to be an array in case only one attribute name
          * was given as string. */
@@ -881,7 +892,9 @@ class Horde_Ldap
                 $attributes,
                 $attrsonly,
                 $sizelimit,
-                $timelimit
+                $timelimit,
+                LDAP_DEREF_NEVER,
+                $controls
             );
 
             if ($errno = @ldap_errno($link)) {

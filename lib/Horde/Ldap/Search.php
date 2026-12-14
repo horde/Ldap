@@ -64,6 +64,13 @@ class Horde_Ldap_Search implements Iterator
     protected $_errorCode = 0;
 
     /**
+     * Controls returned by the LDAP server for this search.
+     *
+     * @var array
+     */
+    protected $_controls = [];
+
+    /**
      * Cache for all entries already fetched from iterator interface.
      *
      * @var array
@@ -110,6 +117,28 @@ class Horde_Ldap_Search implements Iterator
         }
 
         $this->_errorCode = @ldap_errno($this->_link);
+
+        if (($this->_search instanceof LDAPResult || is_resource($this->_search))
+            && ($this->_link instanceof LDAPConnection || is_resource($this->_link))) {
+            $errorCode = 0;
+            $matchedDn = '';
+            $errorMessage = '';
+            $referrals = [];
+            if (!@ldap_parse_result(
+                $this->_link,
+                $this->_search,
+                $errorCode,
+                $matchedDn,
+                $errorMessage,
+                $referrals,
+                $this->_controls
+            )) {
+                throw new Horde_Ldap_Exception(
+                    @ldap_error($this->_link) ?: 'Could not parse LDAP search result',
+                    @ldap_errno($this->_link)
+                );
+            }
+        }
 
         if (is_array($attributes) && !empty($attributes)) {
             $this->_searchedAttrs = $attributes;
@@ -422,6 +451,20 @@ class Horde_Ldap_Search implements Iterator
     }
 
     /**
+     * Returns controls sent by the server with this search result.
+     *
+     * Response controls contain the decoded control value when supported by
+     * PHP's LDAP extension. Read the returned cookie and
+     * pass it in the next search request's paged results control value to achieve RFC 2696 paging.
+     *
+     * @return array
+     */
+    public function getControls(): array
+    {
+        return $this->_controls;
+    }
+
+    /**
      * Returns the attribute names this search selected.
      *
      * @see $_searchedAttrs
@@ -456,7 +499,7 @@ class Horde_Ldap_Search implements Iterator
      * {@link rewind()} and {@link valid()} yourself.
      *
      * If the search throwed an error, it returns false. False is also
-     * returned, if the end is reached.
+     * returned if the end is reached.
      *
      * In case no call to next() was made, we will issue one, thus returning
      * the first entry.
@@ -473,7 +516,7 @@ class Horde_Ldap_Search implements Iterator
         $entry = current($this->_iteratorCache);
         return $entry instanceof Horde_Ldap_Entry ? $entry : false;
     }
-
++
     /**
      * SPL Iterator interface: Returns the identifying key (DN) of the current
      * entry.
