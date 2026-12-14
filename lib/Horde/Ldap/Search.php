@@ -516,7 +516,7 @@ class Horde_Ldap_Search implements Iterator
         $entry = current($this->_iteratorCache);
         return $entry instanceof Horde_Ldap_Entry ? $entry : false;
     }
-+
+
     /**
      * SPL Iterator interface: Returns the identifying key (DN) of the current
      * entry.
