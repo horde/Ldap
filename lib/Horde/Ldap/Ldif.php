@@ -27,8 +27,8 @@
  * $ldif->done();
  * </code>
  *
- * Copyright 2009 Benedikt Hallinger
- * Copyright 2010-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2009-2026 Benedikt Hallinger
+ * Copyright 2010-2026 Horde LLC (http://www.horde.org/)
  *
  * @category  Horde
  * @package   Ldap
@@ -594,8 +594,8 @@ class Horde_Ldap_Ldif
                     $current_pos = ftell($fh);
                     $data        = fgets($fh);
                     while (!feof($fh)) {
-                        if (preg_match('/^\s*$/', $data) ||
-                            preg_match('/^#/', $data)) {
+                        if (preg_match('/^\s*$/', $data)
+                            || preg_match('/^#/', $data)) {
                             // Only empty lines or comments, continue to seek.
                             // TODO: Known bug: Wrappings for comments are okay
                             //       but are treaten as error, since we do not
@@ -678,9 +678,9 @@ class Horde_Ldap_Ldif
 
         // If converting is needed, do it.
         // Either we have some special chars or a matching "raw" regex
-        if ($this->_isBinary($attr_value) ||
-            ($this->_options['raw'] &&
-             preg_match($this->_options['raw'], $attr_name))) {
+        if ($this->_isBinary($attr_value)
+            || ($this->_options['raw']
+             && preg_match($this->_options['raw'], $attr_name))) {
             $attr_name .= ':';
             $attr_value = base64_encode($attr_value);
         }
@@ -691,8 +691,8 @@ class Horde_Ldap_Ldif
         }
 
         // Handle line wrapping.
-        if ($this->_options['wrap'] > 40 &&
-            strlen($attr_value) > $this->_options['wrap']) {
+        if ($this->_options['wrap'] > 40
+            && strlen($attr_value) > $this->_options['wrap']) {
             $attr_value = wordwrap($attr_value, $this->_options['wrap'], PHP_EOL . ' ', true);
         }
 
@@ -817,8 +817,8 @@ class Horde_Ldap_Ldif
     protected function _writeLine($line, $error = 'Unable to write to file handle')
     {
         $line .= PHP_EOL;
-        if (is_resource($this->handle()) &&
-            fwrite($this->handle(), $line, strlen($line)) === false) {
+        if (is_resource($this->handle())
+            && fwrite($this->handle(), $line, strlen($line)) === false) {
             throw new Horde_Ldap_Exception($error);
         }
     }

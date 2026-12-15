@@ -8,8 +8,8 @@
  * inspired by perl-ldap( http://perl-ldap.sourceforge.net).
  * You will find portions of their implementation in here.
  *
- * Copyright 2009 Jan Wagner, Benedikt Hallinger
- * Copyright 2010-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2009-2026 Jan Wagner, Benedikt Hallinger
+ * Copyright 2010-2026 Horde LLC (http://www.horde.org/)
  *
  * @category  Horde
  * @package   Ldap
@@ -187,8 +187,8 @@ class Horde_Ldap_Schema
         if (isset($type_var[$name])) {
             return $type_var[$name];
         }
-        if (isset($this->_oids[$name]) &&
-            $this->_oids[$name]['type'] == $type) {
+        if (isset($this->_oids[$name])
+            && $this->_oids[$name]['type'] == $type) {
             return $this->_oids[$name];
         }
         throw new Horde_Ldap_Exception("Could not find $type $name");
@@ -261,13 +261,13 @@ class Horde_Ldap_Schema
     protected function _getAttr($oc, $attr)
     {
         $oc = Horde_String::lower($oc);
-        if (isset($this->_objectClasses[$oc]) &&
-            isset($this->_objectClasses[$oc][$attr])) {
+        if (isset($this->_objectClasses[$oc])
+            && isset($this->_objectClasses[$oc][$attr])) {
             return $this->_objectClasses[$oc][$attr];
         }
-        if (isset($this->_oids[$oc]) &&
-            $this->_oids[$oc]['type'] == 'objectclass' &&
-            isset($this->_oids[$oc][$attr])) {
+        if (isset($this->_oids[$oc])
+            && $this->_oids[$oc]['type'] == 'objectclass'
+            && isset($this->_oids[$oc][$attr])) {
             return $this->_oids[$oc][$attr];
         }
         throw new Horde_Ldap_Exception("Could not find $attr attributes for $oc ");
@@ -385,8 +385,8 @@ class Horde_Ldap_Schema
                 }
                 // Create an array if the value should be multivalued but was
                 // not.
-                if (in_array($token, $multiValue) &&
-                    !is_array($schema_entry[$token])) {
+                if (in_array($token, $multiValue)
+                    && !is_array($schema_entry[$token])) {
                     $schema_entry[$token] = [$schema_entry[$token]];
                 }
             }
@@ -469,8 +469,8 @@ class Horde_Ldap_Schema
             return false;
         }
 
-        if (isset($attr_s['syntax']) &&
-            in_array($attr_s['syntax'], $syntax_binary)) {
+        if (isset($attr_s['syntax'])
+            && in_array($attr_s['syntax'], $syntax_binary)) {
             // Syntax is defined as binary in schema
             return true;
         }

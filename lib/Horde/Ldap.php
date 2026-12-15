@@ -5,8 +5,8 @@ use LDAP\Connection as LDAPConnection;
 /**
  * The main Horde_Ldap class.
  *
- * Copyright 2003-2007 Tarjej Huse, Jan Wagner, Del Elson, Benedikt Hallinger
- * Copyright 2009-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2003-2026 Tarjej Huse, Jan Wagner, Del Elson, Benedikt Hallinger
+ * Copyright 2009-2026 Horde LLC (http://www.horde.org/)
  *
  * @package   Ldap
  * @author    Tarjej Huse <tarjei@bergfald.no>
@@ -373,8 +373,8 @@ class Horde_Ldap
             } catch (Exception $e) {
                 /* The bind failed, discard link and save error msg.
                  * Then record the host as down and try next one. */
-                if ($this->errorName($e->getCode()) == 'LDAP_PROTOCOL_ERROR' &&
-                    !$version_set) {
+                if ($this->errorName($e->getCode()) == 'LDAP_PROTOCOL_ERROR'
+                    && !$version_set) {
                     /* Provide a finer grained error message if protocol error
                      * arises because of invalid version. */
                     $e = new Horde_Ldap_Exception($e->getMessage() . ' (could not set LDAP protocol version to ' . $this->_config['version'] . ')', $e->getCode());
@@ -404,9 +404,9 @@ class Horde_Ldap
 
             /* Set LDAP parameters, now that we know we have a valid
              * connection. */
-            if (isset($this->_config['options']) &&
-                is_array($this->_config['options']) &&
-                count($this->_config['options'])) {
+            if (isset($this->_config['options'])
+                && is_array($this->_config['options'])
+                && count($this->_config['options'])) {
                 foreach ($this->_config['options'] as $opt => $val) {
                     try {
                         $this->setOption($opt, $val);
@@ -591,8 +591,8 @@ class Horde_Ldap
             /* We have a failure.  What kind?  We may be able to reconnect and
              * try again. */
             $error_code = @ldap_errno($link);
-            if ($this->errorName($error_code) != 'LDAP_OPERATIONS_ERROR' |
-                !$this->_config['auto_reconnect']) {
+            if ($this->errorName($error_code) != 'LDAP_OPERATIONS_ERROR'
+                | !$this->_config['auto_reconnect']) {
                 /* Errors other than the above are just passed back to the user
                  * so he may react upon them. */
                 throw new Horde_Ldap_Exception('Could not add entry ' . $entry->dn() . ': ' . ldap_err2str($error_code), $error_code);
@@ -663,8 +663,8 @@ class Horde_Ldap
             /* We have a failure.  What kind? We may be able to reconnect and
              * try again. */
             $error_code = @ldap_errno($link);
-            if ($this->errorName($error_code) == 'LDAP_OPERATIONS_ERROR' &&
-                $this->_config['auto_reconnect']) {
+            if ($this->errorName($error_code) == 'LDAP_OPERATIONS_ERROR'
+                && $this->_config['auto_reconnect']) {
                 /* The server has disconnected before trying the operation.  We
                  * should try again, possibly with a different server. */
                 $this->_link = false;
@@ -763,8 +763,8 @@ class Horde_Ldap
                 } catch (Exception $e) {
                     /* We have a failure.  What kind?  We may be able to
                      * reconnect and try again. */
-                    if ($this->errorName($e->getCode()) != 'LDAP_OPERATIONS_ERROR' ||
-                        !$this->_config['auto_reconnect']) {
+                    if ($this->errorName($e->getCode()) != 'LDAP_OPERATIONS_ERROR'
+                        || !$this->_config['auto_reconnect']) {
                         /* Errors other than the above catched are just passed
                          * back to the user so he may react upon them. */
                         throw new Horde_Ldap_Exception('Could not modify entry: ' . $e->getMessage());
@@ -899,16 +899,16 @@ class Horde_Ldap
 
             if ($errno = @ldap_errno($link)) {
                 $err = $this->errorName($errno);
-                if ($err == 'LDAP_NO_SUCH_OBJECT' ||
-                    $err == 'LDAP_SIZELIMIT_EXCEEDED') {
+                if ($err == 'LDAP_NO_SUCH_OBJECT'
+                    || $err == 'LDAP_SIZELIMIT_EXCEEDED') {
                     return new Horde_Ldap_Search($search, $this, $attributes);
                 }
                 if ($err == 'LDAP_FILTER_ERROR') {
                     /* Bad search filter. */
                     throw new Horde_Ldap_Exception(ldap_err2str($errno) . ' ($filter)', $errno);
                 }
-                if ($err == 'LDAP_OPERATIONS_ERROR' &&
-                    $this->_config['auto_reconnect']) {
+                if ($err == 'LDAP_OPERATIONS_ERROR'
+                    && $this->_config['auto_reconnect']) {
                     $this->_link = false;
                     $this->_reconnect();
                 } else {
@@ -1340,8 +1340,8 @@ class Horde_Ldap
             0x61 => 'LDAP_REFERRAL_LIMIT_EXCEEDED',
             1000 => 'Unknown Error'];
 
-        return $errorMessages[$errorcode] ??
-           'Unknown Error (' . $errorcode . ')';
+        return $errorMessages[$errorcode]
+           ?? 'Unknown Error (' . $errorcode . ')';
     }
 
     /**
@@ -1363,9 +1363,9 @@ class Horde_Ldap
             . md5(serialize([
                 $this->_config['hostspec'], $this->_config['port'], $attrs,
             ]));
-        if (empty($this->_rootDSE[$key]) &&
-            $this->_config['cache'] &&
-            $this->_config['cache_root_dse']) {
+        if (empty($this->_rootDSE[$key])
+            && $this->_config['cache']
+            && $this->_config['cache_root_dse']) {
             $entry = $this->_config['cache']->get(
                 $key,
                 $this->_config['cachettl']

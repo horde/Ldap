@@ -6,8 +6,8 @@
  * This class servers some functionality to the other classes of Horde_Ldap but
  * most of the methods can be used separately as well.
  *
- * Copyright 2009 Benedikt Hallinger
- * Copyright 2010-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2009-2026 Benedikt Hallinger
+ * Copyright 2010-2026 Horde LLC (http://www.horde.org/)
  *
  * @category  Horde
  * @package   Ldap

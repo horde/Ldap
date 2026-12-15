@@ -3,8 +3,8 @@
 /**
  * Getting the rootDSE entry of a LDAP server.
  *
- * Copyright 2009 Jan Wagner
- * Copyright 2010-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2009-2026 Jan Wagner
+ * Copyright 2010-2026 Horde LLC (http://www.horde.org/)
  *
  * @category  Horde
  * @package   Ldap
