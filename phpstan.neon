@@ -1,7 +1,0 @@
-parameters:
-  level: 5
-  errorFormat: github
-  treatPhpDocTypesAsCertain: false
-  paths:
-    - lib
-    - test

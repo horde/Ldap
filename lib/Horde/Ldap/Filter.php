@@ -32,8 +32,8 @@
  * // The stars in $filter0 are treaten as real stars unless you disable escaping.
  * </code>
  *
- * Copyright 2009 Benedikt Hallinger
- * Copyright 2010-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2009-2026 Benedikt Hallinger
+ * Copyright 2010-2026 Horde LLC (http://www.horde.org/)
  *
  * @category  Horde
  * @package   Ldap

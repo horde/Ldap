@@ -3,8 +3,8 @@
 /**
  * Horde_Ldap_Entry represents an LDAP entry.
  *
- * Copyright 2003-2007 Tarjej Huse, Jan Wagner, Benedikt Hallinger
- * Copyright 2009-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2003-2026 Tarjej Huse, Jan Wagner, Benedikt Hallinger
+ * Copyright 2009-2026 Horde LLC (http://www.horde.org/)
  *
  * @package   Ldap
  * @author    Jan Wagner <wagner@netsols.de>
@@ -282,10 +282,10 @@ class Horde_Ldap_Entry
     protected function _loadAttributes(?array $attributes = null)
     {
         /* Fetch attributes from the server. */
-        if (is_null($attributes) &&
-            ($this->_entry instanceof LDAPResultEntry || is_resource($this->_entry)) &&
-            ($this->_link instanceof LDAPConnection || is_resource($this->_link)) &&
-            !is_null($this->_entry) && !is_null($this->_link)) {
+        if (is_null($attributes)
+            && ($this->_entry instanceof LDAPResultEntry || is_resource($this->_entry))
+            && ($this->_link instanceof LDAPConnection || is_resource($this->_link))
+            && !is_null($this->_entry) && !is_null($this->_link)) {
             /* Fetch schema. */
             if ($this->_ldap instanceof Horde_Ldap) {
                 try {
@@ -303,8 +303,8 @@ class Horde_Ldap_Entry
                 $func = 'ldap_get_values';
 
                 /* Try to get binary values as binary data. */
-                if ($schema instanceof Horde_Ldap_Schema &&
-                    $schema->isBinary($attr)) {
+                if ($schema instanceof Horde_Ldap_Schema
+                    && $schema->isBinary($attr)) {
                     $func = 'ldap_get_values_len';
                 }
 
@@ -317,8 +317,8 @@ class Horde_Ldap_Entry
 
         /* Set attribute data directly, if passed. */
         if (is_array($attributes) && count($attributes) > 0) {
-            if (isset($attributes['count']) &&
-                is_numeric($attributes['count'])) {
+            if (isset($attributes['count'])
+                && is_numeric($attributes['count'])) {
                 unset($attributes['count']);
             }
             foreach ($attributes as $k => $v) {
@@ -549,8 +549,8 @@ class Horde_Ldap_Entry
                         if (empty($this->_changes['delete'][$name])) {
                             $this->_changes['delete'][$name] = [];
                         }
-                        $this->_changes['delete'][$name] =
-                            array_unique(array_merge($this->_changes['delete'][$name], $values));
+                        $this->_changes['delete'][$name]
+                            = array_unique(array_merge($this->_changes['delete'][$name], $values));
                         foreach ($values as $value) {
                             /* Find the key for the value that should be
                              * deleted. */
