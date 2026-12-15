@@ -87,4 +87,23 @@ class SearchTest extends TestCase
         // count() should return 0 for null search result (already handled in code)
         $this->assertEquals(0, $search->count());
     }
+
+    /**
+     * Test that response controls are available on the search result.
+     */
+    public function testGetControls(): void
+    {
+        $reflection = new ReflectionClass(Horde_Ldap_Search::class);
+        $search = $reflection->newInstanceWithoutConstructor();
+        $controls = [
+            [
+                'oid' => '1.2.840.113556.1.4.319',
+                'value' => ['size' => 0, 'cookie' => 'next-page'],
+            ],
+        ];
+
+        $reflection->getProperty('_controls')->setValue($search, $controls);
+
+        $this->assertSame($controls, $search->getControls());
+    }
 }

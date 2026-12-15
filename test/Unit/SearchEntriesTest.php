@@ -22,6 +22,7 @@ use Horde_Ldap_Exception;
 use Horde_Ldap_Search;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
+use ReflectionClass;
 
 /**
  * Tests for Horde_Ldap_Search entry retrieval and manipulation methods.
@@ -38,7 +39,7 @@ class SearchEntriesTest extends TestCase
      */
     public function testEntriesWithNullSearch(): void
     {
-        $reflection = new \ReflectionClass(Horde_Ldap_Search::class);
+        $reflection = new ReflectionClass(Horde_Ldap_Search::class);
         $search = $reflection->newInstanceWithoutConstructor();
 
         // Set properties to simulate failed search
@@ -63,7 +64,7 @@ class SearchEntriesTest extends TestCase
      */
     public function testAsArrayEmpty(): void
     {
-        $reflection = new \ReflectionClass(Horde_Ldap_Search::class);
+        $reflection = new ReflectionClass(Horde_Ldap_Search::class);
         $search = $reflection->newInstanceWithoutConstructor();
 
         $searchProp = $reflection->getProperty('_search');
@@ -86,7 +87,7 @@ class SearchEntriesTest extends TestCase
      */
     public function testSortedAsArrayEmpty(): void
     {
-        $reflection = new \ReflectionClass(Horde_Ldap_Search::class);
+        $reflection = new ReflectionClass(Horde_Ldap_Search::class);
         $search = $reflection->newInstanceWithoutConstructor();
 
         $searchProp = $reflection->getProperty('_search');
@@ -109,7 +110,7 @@ class SearchEntriesTest extends TestCase
      */
     public function testSortedAsArrayInvalidDirection(): void
     {
-        $reflection = new \ReflectionClass(Horde_Ldap_Search::class);
+        $reflection = new ReflectionClass(Horde_Ldap_Search::class);
         $search = $reflection->newInstanceWithoutConstructor();
 
         $searchProp = $reflection->getProperty('_search');
@@ -130,7 +131,7 @@ class SearchEntriesTest extends TestCase
      */
     public function testPopEntryEmpty(): void
     {
-        $reflection = new \ReflectionClass(Horde_Ldap_Search::class);
+        $reflection = new ReflectionClass(Horde_Ldap_Search::class);
         $search = $reflection->newInstanceWithoutConstructor();
 
         $searchProp = $reflection->getProperty('_search');
@@ -156,7 +157,7 @@ class SearchEntriesTest extends TestCase
      */
     public function testSearchedAttributes(): void
     {
-        $reflection = new \ReflectionClass(Horde_Ldap_Search::class);
+        $reflection = new ReflectionClass(Horde_Ldap_Search::class);
         $search = $reflection->newInstanceWithoutConstructor();
 
         // Set searched attributes
@@ -180,7 +181,7 @@ class SearchEntriesTest extends TestCase
      */
     public function testSearchedAttributesEmpty(): void
     {
-        $reflection = new \ReflectionClass(Horde_Ldap_Search::class);
+        $reflection = new ReflectionClass(Horde_Ldap_Search::class);
         $search = $reflection->newInstanceWithoutConstructor();
 
         $attrsProp = $reflection->getProperty('_searchedAttrs');
@@ -199,7 +200,7 @@ class SearchEntriesTest extends TestCase
      */
     public function testGetErrorCode(): void
     {
-        $reflection = new \ReflectionClass(Horde_Ldap_Search::class);
+        $reflection = new ReflectionClass(Horde_Ldap_Search::class);
         $search = $reflection->newInstanceWithoutConstructor();
 
         $errorProp = $reflection->getProperty('_errorCode');
@@ -213,7 +214,7 @@ class SearchEntriesTest extends TestCase
      */
     public function testSizeLimitExceeded(): void
     {
-        $reflection = new \ReflectionClass(Horde_Ldap_Search::class);
+        $reflection = new ReflectionClass(Horde_Ldap_Search::class);
         $search = $reflection->newInstanceWithoutConstructor();
 
         $errorProp = $reflection->getProperty('_errorCode');
@@ -235,7 +236,7 @@ class SearchEntriesTest extends TestCase
      */
     public function testSetSearch(): void
     {
-        $reflection = new \ReflectionClass(Horde_Ldap_Search::class);
+        $reflection = new ReflectionClass(Horde_Ldap_Search::class);
         $search = $reflection->newInstanceWithoutConstructor();
 
         $search->setSearch('test_resource');
@@ -250,7 +251,7 @@ class SearchEntriesTest extends TestCase
      */
     public function testSetLink(): void
     {
-        $reflection = new \ReflectionClass(Horde_Ldap_Search::class);
+        $reflection = new ReflectionClass(Horde_Ldap_Search::class);
         $search = $reflection->newInstanceWithoutConstructor();
 
         $search->setLink('test_link');
@@ -265,7 +266,7 @@ class SearchEntriesTest extends TestCase
      */
     public function testCountWithNullSearch(): void
     {
-        $reflection = new \ReflectionClass(Horde_Ldap_Search::class);
+        $reflection = new ReflectionClass(Horde_Ldap_Search::class);
         $search = $reflection->newInstanceWithoutConstructor();
 
         $searchProp = $reflection->getProperty('_search');
@@ -281,7 +282,7 @@ class SearchEntriesTest extends TestCase
      */
     public function testCountWithFalseSearch(): void
     {
-        $reflection = new \ReflectionClass(Horde_Ldap_Search::class);
+        $reflection = new ReflectionClass(Horde_Ldap_Search::class);
         $search = $reflection->newInstanceWithoutConstructor();
 
         $searchProp = $reflection->getProperty('_search');

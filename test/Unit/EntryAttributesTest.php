@@ -21,6 +21,7 @@ use Horde_Ldap_Entry;
 use Horde_Ldap_Exception;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
+use Exception;
 
 /**
  * Tests for Horde_Ldap_Entry attribute operations including getValue(),
@@ -457,7 +458,7 @@ class EntryAttributesTest extends TestCase
         try {
             $entry->getValue('sn');
             $this->fail('Expected exception when getting deleted attribute');
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             // Expected - value array is empty
             $this->assertTrue(true);
         }

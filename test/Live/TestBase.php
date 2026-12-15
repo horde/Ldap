@@ -42,8 +42,8 @@ abstract class TestBase extends TestCase
         $config = self::getConfig();
         if ($config === null) {
             $this->markTestSkipped(
-                'No configuration for LDAP tests. Set environment variable ' .
-                'LDAP_TEST_CONFIG (JSON) or create conf.php in project root.'
+                'No configuration for LDAP tests. Set environment variable '
+                . 'LDAP_TEST_CONFIG (JSON) or create conf.php in project root.'
             );
         }
         self::$ldapConfig = $config;

@@ -123,7 +123,7 @@ class LdapTest extends TestBase
     }
 
     /**
-     * Tests if the server can connect and bind, but not rebind with empty password.
+     * Tests if the server can connect and bind but not rebind with empty password.
      */
     public function testConnectAndEmptyRebind(): void
     {
@@ -174,8 +174,7 @@ class LdapTest extends TestBase
     }
 
     /**
-     * Basic deletion is tested in testAdd(), so here we just test if
-     * advanced deletion tasks work properly.
+     * Basic deletion is tested in testAdd()
      */
     public function testDelete(): void
     {
@@ -193,8 +192,7 @@ class LdapTest extends TestBase
         } catch (Horde_Ldap_Exception $e) {
         }
 
-        // In order to test subtree deletion, we need some little tree
-        // which we need to establish first.
+        // In order to test subtree deletion we need to establih some little tree
         $base   = self::$ldapConfig['server']['basedn'];
         $testdn = 'ou=Horde_Ldap_Test_subdelete,' . $base;
 
@@ -345,7 +343,7 @@ class LdapTest extends TestBase
         $localAttributes  = $localEntry->getValues();
         $actualAttributes = $actualEntry->getValues();
 
-        // To enable easy check, we need to sort the values of the remaining
+        // To enable easy check we need to sort the values of the remaining
         // multival attributes as well as the attribute names.
         ksort($expectedAttributes);
         ksort($localAttributes);
@@ -399,7 +397,7 @@ class LdapTest extends TestBase
         $this->assertTrue($ldap->exists($ou2->dn()));
 
 
-        // Search for test filter, should at least return our two test entries.
+        // Search for test filter should at least return our two test entries.
         $res = $ldap->search(
             null,
             '(ou=Horde_Ldap*)',

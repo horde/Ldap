@@ -21,6 +21,7 @@ use Horde_Ldap;
 use Horde_Ldap_Exception;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
+use ReflectionClass;
 
 /**
  * Tests for Horde_Ldap configuration, options, and initialization.
@@ -51,7 +52,7 @@ class LdapConfigTest extends TestCase
      */
     public function testErrorNameKnownErrors(): void
     {
-        $reflection = new \ReflectionClass(Horde_Ldap::class);
+        $reflection = new ReflectionClass(Horde_Ldap::class);
         $ldap = $reflection->newInstanceWithoutConstructor();
 
         $method = $reflection->getMethod('errorName');
@@ -69,7 +70,7 @@ class LdapConfigTest extends TestCase
      */
     public function testErrorNameUnknownError(): void
     {
-        $reflection = new \ReflectionClass(Horde_Ldap::class);
+        $reflection = new ReflectionClass(Horde_Ldap::class);
         $ldap = $reflection->newInstanceWithoutConstructor();
 
         $method = $reflection->getMethod('errorName');
@@ -84,7 +85,7 @@ class LdapConfigTest extends TestCase
      */
     public function testUtf8EncodeRequiresAssociativeArray(): void
     {
-        $reflection = new \ReflectionClass(Horde_Ldap::class);
+        $reflection = new ReflectionClass(Horde_Ldap::class);
         $ldap = $reflection->newInstanceWithoutConstructor();
 
         $method = $reflection->getMethod('utf8');
@@ -101,7 +102,7 @@ class LdapConfigTest extends TestCase
      */
     public function testUtf8DecodeRequiresAssociativeArray(): void
     {
-        $reflection = new \ReflectionClass(Horde_Ldap::class);
+        $reflection = new ReflectionClass(Horde_Ldap::class);
         $ldap = $reflection->newInstanceWithoutConstructor();
 
         $method = $reflection->getMethod('utf8');
@@ -118,7 +119,7 @@ class LdapConfigTest extends TestCase
      */
     public function testGetLinkNotConnected(): void
     {
-        $reflection = new \ReflectionClass(Horde_Ldap::class);
+        $reflection = new ReflectionClass(Horde_Ldap::class);
         $ldap = $reflection->newInstanceWithoutConstructor();
 
         // Set _link to false (not connected)
@@ -137,7 +138,7 @@ class LdapConfigTest extends TestCase
      */
     public function testErrorNameCoverage(): void
     {
-        $reflection = new \ReflectionClass(Horde_Ldap::class);
+        $reflection = new ReflectionClass(Horde_Ldap::class);
         $ldap = $reflection->newInstanceWithoutConstructor();
 
         $method = $reflection->getMethod('errorName');
@@ -220,7 +221,7 @@ class LdapConfigTest extends TestCase
      */
     public function testSchemaRequiresConnection(): void
     {
-        $reflection = new \ReflectionClass(Horde_Ldap::class);
+        $reflection = new ReflectionClass(Horde_Ldap::class);
         $ldap = $reflection->newInstanceWithoutConstructor();
 
         // Set _link to false (not connected)
@@ -250,7 +251,7 @@ class LdapConfigTest extends TestCase
      */
     public function testRootDSERequiresConnection(): void
     {
-        $reflection = new \ReflectionClass(Horde_Ldap::class);
+        $reflection = new ReflectionClass(Horde_Ldap::class);
         $ldap = $reflection->newInstanceWithoutConstructor();
 
         // Set _link to false
