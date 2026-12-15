@@ -1,0 +1,15 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Horde\Ldap;
+
+/**
+ * Object class kind (RFC 4512 section 4.1.1).
+ */
+enum ObjectClassKind: string
+{
+    case Abstract = 'abstract';
+    case Structural = 'structural';
+    case Auxiliary = 'auxiliary';
+}

@@ -22,6 +22,7 @@ use Horde_Ldap_Schema;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
+use Horde_Ldap_Exception;
 
 /**
  * Tests for Horde_Ldap_Schema parsing and attribute/objectclass queries.
@@ -344,7 +345,7 @@ class SchemaTest extends TestCase
             'person' => ['name' => 'person'],
         ]);
 
-        $this->expectException(\Horde_Ldap_Exception::class);
+        $this->expectException(Horde_Ldap_Exception::class);
         $this->expectExceptionMessage('Could not find objectclass nonexistent');
 
         $schema->get('objectclass', 'nonexistent');

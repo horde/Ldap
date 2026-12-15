@@ -22,6 +22,7 @@ use Horde_Ldap_Entry;
 use Horde_Ldap_Exception;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
+use ReflectionClass;
 
 /**
  * Tests for empty DN validation in LDAP operations.
@@ -40,11 +41,11 @@ class EmptyDnValidationTest extends TestCase
      */
     public function testAddRejectsEmptyDN(): void
     {
-        $reflection = new \ReflectionClass(Horde_Ldap::class);
+        $reflection = new ReflectionClass(Horde_Ldap::class);
         $ldap = $reflection->newInstanceWithoutConstructor();
 
         // Create entry with empty DN
-        $entryReflection = new \ReflectionClass(Horde_Ldap_Entry::class);
+        $entryReflection = new ReflectionClass(Horde_Ldap_Entry::class);
         $entry = $entryReflection->newInstanceWithoutConstructor();
 
         $dnProp = $entryReflection->getProperty('_dn');
@@ -61,7 +62,7 @@ class EmptyDnValidationTest extends TestCase
      */
     public function testDeleteRejectsEmptyDNString(): void
     {
-        $reflection = new \ReflectionClass(Horde_Ldap::class);
+        $reflection = new ReflectionClass(Horde_Ldap::class);
         $ldap = $reflection->newInstanceWithoutConstructor();
 
         // Set _link to false (not connected, avoids destructor issues)
@@ -79,7 +80,7 @@ class EmptyDnValidationTest extends TestCase
      */
     public function testDeleteRejectsEmptyDNEntry(): void
     {
-        $reflection = new \ReflectionClass(Horde_Ldap::class);
+        $reflection = new ReflectionClass(Horde_Ldap::class);
         $ldap = $reflection->newInstanceWithoutConstructor();
 
         // Set _link to false
@@ -87,7 +88,7 @@ class EmptyDnValidationTest extends TestCase
         $linkProp->setValue($ldap, false);
 
         // Create entry with empty DN
-        $entryReflection = new \ReflectionClass(Horde_Ldap_Entry::class);
+        $entryReflection = new ReflectionClass(Horde_Ldap_Entry::class);
         $entry = $entryReflection->newInstanceWithoutConstructor();
 
         $dnProp = $entryReflection->getProperty('_dn');
@@ -104,7 +105,7 @@ class EmptyDnValidationTest extends TestCase
      */
     public function testModifyRejectsEmptyDNString(): void
     {
-        $reflection = new \ReflectionClass(Horde_Ldap::class);
+        $reflection = new ReflectionClass(Horde_Ldap::class);
         $ldap = $reflection->newInstanceWithoutConstructor();
 
         // Set _link to false
@@ -122,7 +123,7 @@ class EmptyDnValidationTest extends TestCase
      */
     public function testEntryUpdateRejectsRenameToEmptyDN(): void
     {
-        $reflection = new \ReflectionClass(Horde_Ldap_Entry::class);
+        $reflection = new ReflectionClass(Horde_Ldap_Entry::class);
         $entry = $reflection->newInstanceWithoutConstructor();
 
         // Set current DN
@@ -142,7 +143,7 @@ class EmptyDnValidationTest extends TestCase
         $deleteProp->setValue($entry, false);
 
         // Mock LDAP connection
-        $ldapReflection = new \ReflectionClass(Horde_Ldap::class);
+        $ldapReflection = new ReflectionClass(Horde_Ldap::class);
         $ldap = $ldapReflection->newInstanceWithoutConstructor();
 
         $linkProp = $ldapReflection->getProperty('_link');
@@ -162,7 +163,7 @@ class EmptyDnValidationTest extends TestCase
      */
     public function testEntryUpdateRejectsRenameToSameDN(): void
     {
-        $reflection = new \ReflectionClass(Horde_Ldap_Entry::class);
+        $reflection = new ReflectionClass(Horde_Ldap_Entry::class);
         $entry = $reflection->newInstanceWithoutConstructor();
 
         $dn = 'cn=test,dc=example,dc=com';
@@ -184,7 +185,7 @@ class EmptyDnValidationTest extends TestCase
         $deleteProp->setValue($entry, false);
 
         // Mock LDAP connection
-        $ldapReflection = new \ReflectionClass(Horde_Ldap::class);
+        $ldapReflection = new ReflectionClass(Horde_Ldap::class);
         $ldap = $ldapReflection->newInstanceWithoutConstructor();
 
         $linkProp = $ldapReflection->getProperty('_link');
@@ -204,7 +205,7 @@ class EmptyDnValidationTest extends TestCase
      */
     public function testErrorMessagesAreDescriptive(): void
     {
-        $reflection = new \ReflectionClass(Horde_Ldap::class);
+        $reflection = new ReflectionClass(Horde_Ldap::class);
         $ldap = $reflection->newInstanceWithoutConstructor();
 
         $linkProp = $reflection->getProperty('_link');

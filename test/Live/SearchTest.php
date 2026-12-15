@@ -153,4 +153,85 @@ class SearchTest extends TestBase
             $search2->rewind();
         }
     }
+
+    /**
+     * Tests RFC 2696 paging through request and response controls.
+     */
+    public function testPagedSearch(): void
+    {
+        $ldap = new Horde_Ldap(self::$ldapConfig['server']);
+        $controlOid = '1.2.840.113556.1.4.319';
+        if (!$ldap->rootDSE()->supportedControl($controlOid)) {
+            $this->markTestSkipped('LDAP server does not support paged results');
+        }
+
+        $prefix = 'Horde_Ldap_Test_paged_' . bin2hex(random_bytes(6));
+        $entries = [];
+        for ($i = 1; $i <= 2; $i++) {
+            $value = $prefix . '_' . $i;
+            $entries[] = Horde_Ldap_Entry::createFresh(
+                'ou=' . $value . ',' . self::$ldapConfig['server']['basedn'],
+                [
+                    'objectClass' => ['top', 'organizationalUnit'],
+                    'ou' => $value,
+                ]
+            );
+        }
+
+        try {
+            foreach ($entries as $entry) {
+                $ldap->add($entry);
+            }
+
+            $cookie = '';
+            $foundDns = [];
+            for ($page = 0; $page <= count($entries); $page++) {
+                $search = $ldap->search(
+                    null,
+                    '(ou=' . $prefix . '*)',
+                    [
+                        'controls' => [
+                            [
+                                'oid' => $controlOid,
+                                'iscritical' => true,
+                                'value' => ['size' => 1, 'cookie' => $cookie],
+                            ],
+                        ],
+                    ]
+                );
+                foreach ($search as $entry) {
+                    $foundDns[] = $entry->dn();
+                }
+
+                $responseControl = null;
+                foreach ($search->getControls() as $control) {
+                    if ($control['oid'] === $controlOid) {
+                        $responseControl = $control;
+                        break;
+                    }
+                }
+                $this->assertNotNull($responseControl, 'Paged-results response control was not returned');
+                $this->assertIsArray($responseControl['value']);
+                $cookie = $responseControl['value']['cookie'] ?? null;
+                $this->assertIsString($cookie);
+
+                if ($cookie === '') {
+                    break;
+                }
+            }
+
+            $this->assertSame('', $cookie, 'Paged search did not return a final empty cookie');
+            $this->assertEqualsCanonicalizing(
+                array_map(static fn($entry) => $entry->dn(), $entries),
+                $foundDns
+            );
+        } finally {
+            foreach ($entries as $entry) {
+                try {
+                    $ldap->delete($entry->dn());
+                } catch (Exception $e) {
+                }
+            }
+        }
+    }
 }
