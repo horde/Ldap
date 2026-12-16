@@ -27,9 +27,9 @@ use Horde\Ldap\LdapSchemaRepository;
 use Horde\Ldap\LdapStrictModeException;
 use Horde\Ldap\ModifyOperation;
 use Horde\Ldap\NonAtomicMovePolicy;
+use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
-use InvalidArgumentException;
 
 #[CoversClass(LdapClient::class)]
 #[CoversClass(LdapClientOptions::class)]
