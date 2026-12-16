@@ -3,7 +3,7 @@
 /**
  * Exception handler for the Horde_Ldap library.
  *
- * Copyright 2010-2026 Horde LLC (http://www.horde.org/)
+ * Copyright 2010-2026 The Horde Project (http://www.horde.org/)
  *
  * See the enclosed file LICENSE for license information (LGPL). If you
  * did not receive this file, see http://www.gnu.org/licenses/lgpl-3.0.html.

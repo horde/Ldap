@@ -4,7 +4,7 @@
  * Horde_Ldap_Entry represents an LDAP entry.
  *
  * Copyright 2003-2026 Tarjej Huse, Jan Wagner, Benedikt Hallinger
- * Copyright 2009-2026 Horde LLC (http://www.horde.org/)
+ * Copyright 2009-2026 The Horde Project (http://www.horde.org/)
  *
  * @package   Ldap
  * @author    Jan Wagner <wagner@netsols.de>
