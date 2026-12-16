@@ -58,11 +58,11 @@ class LdapConfigTest extends TestCase
         $method = $reflection->getMethod('errorName');
 
         // Test common error codes
-        $this->assertEquals('LDAP_SUCCESS', $method->invoke($ldap, 0));
-        $this->assertEquals('LDAP_OPERATIONS_ERROR', $method->invoke($ldap, 1));
-        $this->assertEquals('LDAP_PROTOCOL_ERROR', $method->invoke($ldap, 2));
-        $this->assertEquals('LDAP_NO_SUCH_OBJECT', $method->invoke($ldap, 32));
-        $this->assertEquals('LDAP_INVALID_CREDENTIALS', $method->invoke($ldap, 49));
+        $this->assertEquals('LDAP_SUCCESS', $method->invoke(null, 0));
+        $this->assertEquals('LDAP_OPERATIONS_ERROR', $method->invoke(null, 1));
+        $this->assertEquals('LDAP_PROTOCOL_ERROR', $method->invoke(null, 2));
+        $this->assertEquals('LDAP_NO_SUCH_OBJECT', $method->invoke(null, 32));
+        $this->assertEquals('LDAP_INVALID_CREDENTIALS', $method->invoke(null, 49));
     }
 
     /**
@@ -76,7 +76,7 @@ class LdapConfigTest extends TestCase
         $method = $reflection->getMethod('errorName');
 
         // Unknown error code returns formatted string
-        $result = $method->invoke($ldap, 9999);
+        $result = $method->invoke(null, 9999);
         $this->assertEquals('Unknown Error (9999)', $result);
     }
 
@@ -168,7 +168,7 @@ class LdapConfigTest extends TestCase
         ];
 
         foreach ($knownErrors as $code => $name) {
-            $result = $method->invoke($ldap, $code);
+            $result = $method->invoke(null, $code);
             $this->assertEquals($name, $result, "Error code $code should map to $name");
         }
     }

@@ -411,7 +411,7 @@ class LdapClientTest extends TestCase
 
     public function testOptionsWithersDeriveCopies(): void
     {
-        $base = new \Horde\Ldap\LdapClientOptions();
+        $base = new LdapClientOptions();
         $derived = $base->withStrict(false)->withValidateSchema(true)->withMovePolicy(NonAtomicMovePolicy::ClientSideCopyDelete);
         $this->assertTrue($base->strict);
         $this->assertFalse($base->validateSchema);
