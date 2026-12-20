@@ -16,16 +16,20 @@
             "role": "lead"
         }
     ],
-    "time": "2026-06-26",
+    "keywords": [
+        "ldap",
+        "activedirectory",
+        "repository"
+    ],
+    "time": "2026-12-19",
     "repositories": [],
     "require": {
         "php": "^8.2",
-        "horde/exception": "^3 || dev-FRAMEWORK_6_0",
-        "horde/util": "^3 || dev-FRAMEWORK_6_0",
+        "horde/exception": "^3",
+        "horde/util": "^3",
         "ext-ldap": "*"
     },
-    "require-dev": {
-    },
+    "require-dev": {},
     "suggest": {},
     "autoload": {
         "psr-0": {
@@ -45,7 +49,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-FRAMEWORK_6_0": "3.x-dev"
+            "dev-FRAMEWORK_6_1": "3.x-dev"
         }
     }
 }
